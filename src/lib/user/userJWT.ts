@@ -13,13 +13,18 @@ export type WithUserJWT<T> = T & {
 
 class UserJWT {
   public static create(payload: UserJWTPayload) {
-    return jwt.sign(payload, appConfig.jwtSecret, {
-      expiresIn: appConfig.jwtExpiration,
+    const expiresIn = appConfig.jwtExpiration;
+    const token = jwt.sign(payload, appConfig.jwtSecret, {
+      expiresIn,
     } as jwt.SignOptions);
+
+    return { token, expiresIn };
   }
   public static verify(token: string): UserJWTPayload | undefined {
     try {
-      return jwt.verify(token, appConfig.jwtSecret);
+      return jwt.verify(token, appConfig.jwtSecret) as
+        | UserJWTPayload
+        | undefined;
     } catch {
       return undefined;
     }

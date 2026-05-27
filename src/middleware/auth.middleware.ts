@@ -7,13 +7,11 @@ export const authMiddleware = (
   res: Response,
   next: NextFunction
 ) => {
-  const authHeader = req.headers.authorization;
-  if (!authHeader?.startsWith('Bearer ')) {
+  const token = req.cookies.token;
+  if (!token) {
     new ControllerError().message('Требуется авторизация').exec(res);
     return;
   }
-
-  const token = authHeader.slice(7);
   const payload = UserJWT.verify(token);
   if (!payload) {
     new ControllerError().message('Недействительный токен').exec(res);

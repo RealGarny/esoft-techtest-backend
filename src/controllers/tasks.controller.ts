@@ -36,7 +36,6 @@ class TasksController {
       );
       res.json(result);
     } catch (e) {
-      console.log(e);
       if (!(e instanceof ServiceError)) {
         ControllerError.Unknown(res, e);
         return;

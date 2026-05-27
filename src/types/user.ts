@@ -1,8 +1,13 @@
-import { User } from 'generated/prisma/client';
+import { Employee, User } from 'generated/prisma/client';
 
-type UserPublic = Omit<
-  User,
-  'passwordHash' | 'createdAt' | 'updatedAt' | 'status'
+type WithEmployeeRole<T> = T & {
+  employee: {
+    role: Employee['role'];
+  } | null;
+};
+
+type UserPublic = WithEmployeeRole<
+  Omit<User, 'passwordHash' | 'createdAt' | 'updatedAt' | 'status'>
 >;
 
-export type { UserPublic };
+export type { UserPublic, WithEmployeeRole };

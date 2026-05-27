@@ -6,10 +6,14 @@ import {
   UserPatchInformation,
   UserRepository,
 } from '@/repositories/user/user.repository.types';
+import UserPrismaUtils from '@/lib/user/userPrismaUtils';
 
 class UserRepositoryPrisma implements UserRepository {
   public async getWhere(data: UserGetWhereInformation) {
-    const res = await prisma.user.findFirst({ where: data });
+    const res = await prisma.user.findFirst({
+      where: data,
+      include: { employee: { select: { role: true } } },
+    });
     if (!res) return null;
     return res;
   }
@@ -33,6 +37,14 @@ class UserRepositoryPrisma implements UserRepository {
       data: { status: UserStatus.DELETED },
     });
     return result ? true : false;
+  }
+
+  public async subordinates(userId: User['id']) {
+    const subordinates = await prisma.user.findMany({
+      where: { employee: { managerId: userId } },
+      select: UserPrismaUtils.userPublicSelect,
+    });
+    return { subordinates };
   }
 
   public async delete(id: User['id']) {

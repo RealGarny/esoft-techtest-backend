@@ -7,6 +7,9 @@ class UserPrismaUtils {
     lastName: true,
     middleName: true,
     login: true,
+    employee: {
+      select: { role: true },
+    },
   } satisfies Prisma.UserSelect;
 
   public static taskWithUsersInclude = {

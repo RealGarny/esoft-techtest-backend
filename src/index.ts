@@ -1,23 +1,10 @@
 import cors from 'cors';
 import express from 'express';
 import appRouter from './routes';
+import cookieParser from 'cookie-parser';
+import createAppConfig from './lib/createAppConfig';
 
-const createConfig = () => {
-  const config = {};
-  const addField = (res, entry) => {
-    const [objectKey, envKey, defaultValue] = entry;
-    const value = process.env[envKey] ?? defaultValue;
-    if (!value) throw new Error(`Environment key "${envKey} was not found"`);
-    res[objectKey] = value;
-  };
-  addField(config, ['jwtSecret', 'JWT_SECRET']);
-  addField(config, ['jwtExpiration', 'JWT_EXPIRES_IN']);
-  addField(config, ['port', 'PORT', 4000]);
-
-  return config;
-};
-
-export const appConfig = createConfig();
+export const appConfig = createAppConfig();
 
 const app = express();
 
@@ -28,6 +15,7 @@ app.use(
   })
 );
 app.use(express.json());
+app.use(cookieParser());
 
 app.use(appRouter);
 

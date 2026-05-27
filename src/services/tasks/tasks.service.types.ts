@@ -3,4 +3,5 @@ import { TaskCreationInformation } from '@/repositories/tasks/tasks.repository.t
 type CreateTaskDto = Omit<TaskCreationInformation, 'creatorId' | 'dueDate'> & {
   dueDate: string;
 };
+
 export type { CreateTaskDto };
